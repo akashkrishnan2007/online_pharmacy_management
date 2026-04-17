@@ -1,0 +1,201 @@
+.home-container {
+  background: #f4f7fb;
+  position: relative;
+}
+
+/* Toast Notification */
+.toast-notification {
+  position: fixed;
+  top: 100px;
+  right: 30px;
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+  padding: 16px 24px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  animation: slideInRight 0.4s ease, fadeOut 0.4s ease 1.6s;
+}
+.toast-notification span {
+  background: white;
+  color: #28a745;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+@keyframes slideInRight {
+  from { transform: translateX(400px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateX(400px); }
+}
+
+/* Hero */
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 60px;
+  background: linear-gradient(135deg, #2d6cdf, #1e4db7);
+  color: white;
+}
+.hero-center h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 15px;
+  letter-spacing: 1px;
+}
+.hero-center p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 30px;
+}
+.shop-btn {
+  background: white;
+  color: #1e4db7;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+.shop-btn:hover {
+  background: #f0f4ff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* Featured */
+.featured {
+  padding: 60px 8%;
+  text-align: center;
+  background: #f4f7fb;
+}
+.featured h2 {
+  font-size: 1.8rem;
+  color: #1e4db7;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+.medicine-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+.medicine-card {
+  background: white;
+  padding: 25px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+}
+.medicine-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(45,108,223,0.15);
+}
+.medicine-card img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  margin: 0 auto 15px;
+  display: block;
+}
+.medicine-card h4 {
+  font-size: 1rem;
+  color: #2d6cdf;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.medicine-card p {
+  color: #28a745;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+.medicine-card button {
+  background: linear-gradient(135deg, #2d6cdf, #1e4db7);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  width: 100%;
+  transition: all 0.3s;
+}
+.medicine-card button:hover {
+  background: linear-gradient(135deg, #1e4db7, #2d6cdf);
+  transform: translateY(-2px);
+}
+
+/* Why Choose Us */
+.why {
+  padding: 60px 8%;
+  text-align: center;
+  background: white;
+}
+.why h2 {
+  font-size: 1.8rem;
+  color: #1e4db7;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+.why-grid {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+.why-card {
+  background: #f4f7fb;
+  padding: 30px 25px;
+  border-radius: 12px;
+  width: 250px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.why-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(45,108,223,0.12);
+  background: white;
+}
+.why-card h4 {
+  color: #1e4db7;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.why-card p {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .medicine-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .hero { padding: 60px 6%; }
+  .hero-center h1 { font-size: 1.8rem; }
+  .medicine-grid { grid-template-columns: repeat(2, 1fr); }
+  .featured, .why { padding: 50px 5%; }
+  .toast-notification { right: 10px; left: 10px; top: 80px; }
+}
+@media (max-width: 480px) {
+  .medicine-grid { grid-template-columns: 1fr; }
+  .why-grid { flex-direction: column; align-items: center; }
+}
